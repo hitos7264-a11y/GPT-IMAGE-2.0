@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" />
+<meta name="theme-color" content="#07080d" />
+<title>第4章 比較 — 4つの切り口で徹底検証 | GPT IMAGE 2.0 2026.4.22</title>
+<meta name="description" content="解像度・画質／文字レンダリング／推論＆マルチ画像／価格とアクセス。4つの切り口で画像生成AIを横比較。" />
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7b5cff"/><stop offset="50%" stop-color="#3eb0ff"/><stop offset="100%" stop-color="#48e8b0"/></linearGradient>
+</defs></svg>
+
+<div class="app">
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span class="brand-text"><strong>GPT IMAGE 2.0</strong><small>CHAPTER 04 · COMPARE</small></span>
+      </a>
+      <div class="appbar-date"><span class="live-dot"></span><span>2026.04.22</span></div>
+    </div>
+  </header>
+
+  <section class="hero pageenter">
+    <span class="hero-code">PART 4 · CHAPTER 05–08</span>
+    <h1 class="h-display">
+      <span>4つの切り口で</span><br/>
+      <span class="grad">徹底比較。</span>
+    </h1>
+    <p class="lead">
+      解像度と画質、文字レンダリング、推論とマルチ画像、価格とアクセス性。
+      画像生成AIの現場でいま"本当に効く"4軸で、GPT Image 2.0と競合を並べる。
+    </p>
+  </section>
+
+  <!-- 切り口① 解像度・画質 -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">5.1 · AXIS 1</div>
+      <h2 class="h1">解像度 & 画質 — <span class="text-grad">4K時代の主役は誰か</span></h2>
+    </div>
+
+    <p>
+      まず、出来上がりの「きめ細かさ」と「写真らしさ」で比べます。
+      GPT Image 2.0はAPI経由で最大 <strong>3840×2160（4K）</strong>、
+      ChatGPT画面では最大 <strong>2K</strong> に対応。
+      Nano Banana Proも公称 <strong>4K</strong>。
+      FLUX.2 [max]は <strong>約 2000×2000（4メガピクセル）</strong> 相当で比率柔軟。
+      Midjourney v7 は内部的にはかなりの高解像度まで上げられますが初期出力は1〜2K帯が中心。
+      MAI-Image-2 は実用帯の1〜2K で真価を発揮する設計です。
+    </p>
+
+    <div class="cmp">
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo gpt">G2</span>GPT Image 2</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">最大解像度</span><span class="value">4K (API)</span></div>
+          <div class="bar-track"><div class="bar-fill gpt" data-bar-target="100"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo nano">NB</span>Nano Banana Pro</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">最大解像度</span><span class="value">4K</span></div>
+          <div class="bar-track"><div class="bar-fill nano" data-bar-target="100"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo flux">FX</span>FLUX.2 [max]</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">最大解像度</span><span class="value">~2K²</span></div>
+          <div class="bar-track"><div class="bar-fill flux" data-bar-target="70"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo mid">MJ</span>Midjourney v7</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">初期出力</span><span class="value">1–2K</span></div>
+          <div class="bar-track"><div class="bar-fill mid" data-bar-target="55"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo mai">MS</span>MAI-Image-2</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">実用帯</span><span class="value">1–2K</span></div>
+          <div class="bar-track"><div class="bar-fill mai" data-bar-target="55"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>画質の"綺麗"はどこで決まるのか</h3>
+    <p>
+      GPT Image 2.0は <strong>フォトリアリズム</strong>（写真のように本物らしい絵）で大きく前進しました。
+      前世代 gpt-image-1.5 にはわずかに黄色みがかった色かぶり、俗称
+      <strong>「AIイエローフィルター」</strong> があり、プロ現場では必ず補正が必要でした。
+      今回これが消え、グレーがきちんと<strong>ニュートラルなグレー</strong>として出力されるように。
+      この小さな違いは、商品カタログや印刷物の現場では決定的です。
+    </p>
+    <p>
+      ただし純粋な<strong>肌・布の質感、光の当たり方の自然さ</strong>では、
+      Nano Banana Proが若干リードとするレビューも多数。アート的で絵画的な仕上がりでは、
+      <strong>Midjourney v7 のテイスト</strong>を好むデザイナーは依然多い。
+      つまり「何をもって綺麗とするか」次第で、勝者は分かれます。
+    </p>
+
+    <div class="two-col">
+      <div class="stat"><div class="stat-label">色かぶり</div><div class="stat-value">解消</div><div class="stat-sub">イエローフィルター消失</div></div>
+      <div class="stat"><div class="stat-label">肌・布質感</div><div class="stat-value">僅差</div><div class="stat-sub">Nano Banana Proが優位と評価する声</div></div>
+    </div>
+  </section>
+
+  <!-- 切り口② 文字 -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">5.2 · AXIS 2</div>
+      <h2 class="h1">文字レンダリング — <br/><span class="text-grad">GPT Image 2.0の独壇場</span></h2>
+    </div>
+
+    <div class="def">
+      <b>文字レンダリング とは？</b>
+      画像の中に文字を書き込む、つまり文字の形を計算して描き出すこと。
+      これまで拡散モデルがいちばん苦手にしていた領域です。
+    </div>
+
+    <p>
+      LM Arenaのテスターが集計した結果、<strong>英語のグリフ単位の正確さは約99%</strong>
+      に達し、長文のレシピ、ポスターのキャッチコピー、看板、UIモックアップなどで、
+      誤字や崩れた文字がほぼ出なくなったと報告されています。
+    </p>
+
+    <p>
+      多言語対応でも、日本語・韓国語・中国語・ヒンディー語・ベンガル語など、
+      アルファベットではない文字体系で <strong>「大きな改善」</strong> が明言されました。
+      数年前まで、AI画像生成でメキシコ料理店のメニューを作らせると
+      「enchuita」「churiros」「burrto」といった存在しない料理名が並んでいたことを考えると、
+      まさに隔世の感があります。
+    </p>
+
+    <div class="cmp">
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo gpt">G2</span>GPT Image 2</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">英グリフ精度</span><span class="value">~99%</span></div>
+          <div class="bar-track"><div class="bar-fill gpt" data-bar-target="99"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo nano">NB</span>Nano Banana Pro</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">多言語に強い</span><span class="value">強い</span></div>
+          <div class="bar-track"><div class="bar-fill nano" data-bar-target="90"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo flux">FX</span>FLUX.2</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">英語は◎／非英語△</span><span class="value">平均</span></div>
+          <div class="bar-track"><div class="bar-fill flux" data-bar-target="70"></div></div></div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo mid">MJ</span>Midjourney v7</div>
+        <div class="cmp-score">
+          <div class="bar"><div class="bar-label"><span class="name">文字描画は苦手</span><span class="value">弱い</span></div>
+          <div class="bar-track"><div class="bar-fill mid" data-bar-target="40"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <div class="callout-title">結論</div>
+      ポスター、パッケージ、広告、UIの設計図、漫画のコマ割りなど、
+      <strong>「文字が主役の画像」</strong> が必要な現場では、
+      GPT Image 2.0が当面の標準になると見て良さそうです。
+      文字入り画像で定評のあった Ideogram 3.0 も、gpt-image-2の登場でトップの座を譲った形。
+    </div>
+  </section>
+
+  <!-- 切り口③ 推論＆マルチ -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">5.3 · AXIS 3</div>
+      <h2 class="h1">推論 & マルチ画像 — <br/><span class="text-grad">ワークフローで突き放す</span></h2>
+    </div>
+
+    <p>
+      三つ目の比較軸は、「考えながら描く」仕組みと、「複数枚を一度に描ききる」仕組みです。
+      GPT Image 2.0は、推論モデルと結合した <strong>Thinkingモード</strong> を備え、
+      ウェブ検索、添付ファイルの解析、構図の事前設計、自己チェックまで行ったうえで、
+      <strong>最大8枚までの一貫画像を連続出力</strong> できます。
+    </p>
+    <p>
+      同じ方向性を追いかけているのが Google Nano Banana Pro。
+      こちらも Gemini 3 Pro の推論力を使い、<strong>最大14枚の参考画像</strong>から、
+      最大5人までの人物の顔を保ったまま別シーンを量産できます。
+      検索連携の正確さではGoogleが本業だけあって圧巻。
+      ただし、1呼び出しで出力できる枚数は、GPT Image 2.0が明示的に
+      <strong>8枚連続</strong>を謳っているのに対し、Nano Banana Proは<strong>編集型のワークフロー</strong>に重心。
+    </p>
+    <p>
+      FLUX.2は <strong>10枚の参考画像を混ぜ込む</strong>機能では最先端ですが推論型ではありません。
+      Midjourney v7 や MAI-Image-2 は従来型の単発生成が基本で、
+      考える工程を挟む発想自体がまだ本格化していません。
+    </p>
+
+    <div class="kh">
+      <div class="kh-item">
+        <div class="kh-icon">🔎</div>
+        <div class="kh-body">
+          <div class="kh-title">Web検索の取り込み</div>
+          <div class="kh-text">GPT Image 2 ✓ / Nano Banana Pro ✓（Google検索と直結）／他は×</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">📎</div>
+        <div class="kh-body">
+          <div class="kh-title">添付ファイル解析</div>
+          <div class="kh-text">GPT Image 2 ✓（PDFから図解生成も）／他社は限定的</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🧱</div>
+        <div class="kh-body">
+          <div class="kh-title">構図の事前設計</div>
+          <div class="kh-text">GPT Image 2 ✓ / Nano Banana Pro ✓／他はプロンプト頼み</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">✅</div>
+        <div class="kh-body">
+          <div class="kh-title">自己チェックループ</div>
+          <div class="kh-text">GPT Image 2 のみ実装（1枚あたり11分の報告も）</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🗂</div>
+        <div class="kh-body">
+          <div class="kh-title">1注文での同時生成</div>
+          <div class="kh-text">GPT Image 2: 8枚連続／FLUX.2: 10枚参考／Nano Banana: 14枚参考＋編集</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">要点</div>
+      「AIが考える → 検索する → 複数の絵を一貫生成する → 自己チェックする」
+      という一連の<strong>商用レベルのワークフロー</strong>を、
+      一気通貫に束ねた点で、GPT Image 2.0は一歩先を行っています。
+    </div>
+  </section>
+
+  <!-- 切り口④ 価格＆アクセス -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">5.4 · AXIS 4</div>
+      <h2 class="h1">価格 & アクセス性 — <br/><span class="text-grad">ふところと導線</span></h2>
+    </div>
+
+    <p>
+      GPT Image 2.0は ChatGPT と Codex の <strong>無料ユーザーでも今日から使える</strong>
+      という点で、圧倒的にハードルが低いサービスです。
+      有料（Plus $20 / Pro $200 / Business / Enterprise）でThinkingモードと8枚同時生成が解禁。
+      APIの枚単価は、約 <strong>$0.006（低品質1024²）〜 $0.41（高品質4K）</strong> の幅。
+    </p>
+
+    <div class="cmp">
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo gpt">G2</span>GPT Image 2</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>無料</dt><dd>◯（通常モード）</dd>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo nano">NB</span>Nano Banana Pro</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>料金感</dt><dd>API 従量・高解像度は GPT-2 と同等〜やや高め</dd>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo seed">SD</span>Seedream 4.5</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>単価</dt><dd><strong>$0.04 / 枚</strong>（破格）</dd>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo mai">MS</span>MAI-Image-2-Efficient</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>Azure</dt><dd>$5 / 1M (txt入力) · $19.50 / 1M (img出力)</dd>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo mid">MJ</span>Midjourney v7</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>サブスク</dt><dd>月額 ~$10 使い放題に近い</dd>
+          </div>
+        </div>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-name"><span class="logo flux">FX</span>FLUX.2 [dev]</div>
+        <div class="cmp-score">
+          <div class="kv" style="border-top:none; padding-top:0; gap:2px 10px;">
+            <dt>OSS</dt><dd>自前GPUで無料運用可</dd>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>現場ではすでに"役割分担"が始まっている</h3>
+    <p>
+      総合すれば、<strong>「無料で始めて、そのままプロ用途に伸ばせる」</strong>
+      バランスの良さで、GPT Image 2.0は頭ひとつ抜けています。
+      ただし、大量の広告クリエイティブを毎日回すような現場では、
+      Seedream 4.5 や MAI-Image-2-Efficient の低価格が無視できない誘惑に。
+    </p>
+
+    <div class="kh">
+      <div class="kh-item">
+        <div class="kh-icon">🎯</div>
+        <div class="kh-body">
+          <div class="kh-title">一枚の質 なら</div>
+          <div class="kh-text">GPT Image 2.0 / Nano Banana Pro</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🏭</div>
+        <div class="kh-body">
+          <div class="kh-title">大量の量 なら</div>
+          <div class="kh-text">中国勢（Seedream 4.5 等）／Microsoft MAI-Image-2-Efficient</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🎭</div>
+        <div class="kh-body">
+          <div class="kh-title">アート的一点もの なら</div>
+          <div class="kh-text">Midjourney v7 / Niji 7</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="pager">
+      <a href="rivals.html" class="prev">
+        <span class="l">← PREV</span>
+        <span class="t">第3章 他社AI</span>
+      </a>
+      <a href="advantage.html" class="next">
+        <span class="l">NEXT →</span>
+        <span class="t">第5章 競争優位</span>
+      </a>
+    </nav>
+  </section>
+
+  <footer class="foot">
+    <strong>GPT IMAGE 2.0 — 2026.04.22</strong><br/>
+    Chapter 04 / Comparison
+  </footer>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a class="nav-item" data-nav="index.html" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+      <a class="nav-item" data-nav="overview.html,spec.html,rivals.html,comparison.html,advantage.html,impact.html" href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Report</span></a>
+      <a class="nav-item" data-nav="sns.html" href="sns.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-7.6-4.7L3 21l1.7-5.4A8.38 8.38 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.38 8.38 0 0 1 20 11.5z"/></svg><span>SNS</span></a>
+      <a class="nav-item" data-nav="impressions.html" href="impressions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z"/></svg><span>感想</span></a>
+      <a class="nav-item" data-nav="corrections.html" href="corrections.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>訂正</span></a>
+    </div>
+  </nav>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

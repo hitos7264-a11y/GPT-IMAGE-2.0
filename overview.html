@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" />
+<meta name="theme-color" content="#07080d" />
+<title>第1章 概要 — GPT Image 2.0とは何者か | GPT IMAGE 2.0 2026.4.22</title>
+<meta name="description" content="2026年4月21日、OpenAIが予告なしで世界公開した画像生成AI gpt-image-2の正体を解きほぐす。Thinkingモード・8枚連続生成・多言語対応の意味。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7b5cff"/>
+      <stop offset="50%" stop-color="#3eb0ff"/>
+      <stop offset="100%" stop-color="#48e8b0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span class="brand-text">
+          <strong>GPT IMAGE 2.0</strong>
+          <small>CHAPTER 01 · OVERVIEW</small>
+        </span>
+      </a>
+      <div class="appbar-date">
+        <span class="live-dot"></span>
+        <span>2026.04.22</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero pageenter">
+    <span class="hero-code">PART 1 · CHAPTER 01</span>
+    <h1 class="h-display">
+      <span>突然やって来た</span><br/>
+      <span class="grad">画像生成AIの</span><br/>
+      <span>新時代。</span>
+    </h1>
+    <p class="lead">
+      GPT Image 2.0は、米国のAI企業 <strong>OpenAI</strong> が
+      <strong>2026年4月21日</strong>、まったく予告なしに世界中へ公開したばかりの画像生成AIです。
+      この記事の執筆日のわずか一日前の出来事でした。
+    </p>
+
+    <div class="hero-meta">
+      <span class="chip accent"><span class="chip-dot"></span>ChatGPT Images 2.0</span>
+      <span class="chip cyan"><span class="chip-dot"></span>API: gpt-image-2</span>
+      <span class="chip green"><span class="chip-dot"></span>Thinkingモード</span>
+    </div>
+  </section>
+
+  <section class="section article-body reveal">
+    <div class="def">
+      <b>画像生成AI とは？</b>
+      「ゴールデンレトリバーの子犬がカフェでラテを飲んでいる写真風の絵」といった、
+      人間が普段の言葉で書いた指示（<b>プロンプト</b>＝AIに「こう描いて」と渡す注文書）を
+      読み取って、コンピューターが一枚の画像を描いてくれるソフトウェアのことです。
+    </div>
+
+    <h3>OpenAIの画像モデル系譜</h3>
+    <p>
+      OpenAIはこれまで、ChatGPTというおしゃべり型AIの中に、
+      <strong>DALL-E 3</strong>、<strong>gpt-image-1</strong>、
+      <strong>gpt-image-1.5</strong> といった画像生成の機能をはめ込んできました。
+      そして今回、その最新版が <strong>「gpt-image-2」</strong> です。
+    </p>
+
+    <div class="kv" style="border-top:none; padding-top:0;">
+      <dt>製品名（ChatGPT画面から呼び出すとき）</dt>
+      <dd>ChatGPT Images 2.0</dd>
+    </div>
+    <div class="kv">
+      <dt>API名（開発者が外部アプリから呼び出すとき）</dt>
+      <dd>gpt-image-2</dd>
+    </div>
+    <div class="kv">
+      <dt>公開日</dt>
+      <dd>2026.04.21</dd>
+    </div>
+    <div class="kv">
+      <dt>前世代モデル</dt>
+      <dd>gpt-image-1.5（2025.12.16）</dd>
+    </div>
+
+    <div class="def">
+      <b>APIって何？</b>
+      自動販売機の投入口のようなもので、開発者が決まった形でリクエスト（お金）を入れると、
+      AIから商品（画像）が返ってくる仕組みです。ChatGPTの画面経由ではなく、
+      外部のアプリや自社のサービスに組み込んで使います。
+    </div>
+
+    <h3>この新モデル最大の目玉 — "推論（Thinking）モード"</h3>
+    <p>
+      GPT Image 2.0の最大の目玉は、
+      <strong>「画像が描かれる前に、AI自身が頭の中でいったん考える」</strong>
+      という能力、いわゆる <strong>推論（Thinking）モード</strong> です。
+    </p>
+    <p>
+      これまでの画像生成AIは、指示を受け取るとすぐ絵を描き始めていました。
+      対してGPT Image 2.0は、指示の意味を噛み砕き、足りない情報があれば
+      インターネットを検索し、構図を頭の中で組み立て、必要なら一度描いたものを
+      自分でチェックし直してから出力します。
+    </p>
+
+    <div class="callout green">
+      <div class="callout-title">THINKING MODE · 4つの内部動作</div>
+      1. 指示の意味を噛み砕く（<strong>意図解釈</strong>）<br/>
+      2. 足りない情報があれば <strong>ウェブ検索</strong><br/>
+      3. <strong>構図を設計</strong>（どこに何を置くか）<br/>
+      4. 描いた後 <strong>自己チェック</strong>（間違いを直す）
+    </div>
+
+    <h3>最大8枚の"一貫"連続生成</h3>
+    <p>
+      一度の注文で、<strong>最大8枚の絵を、同じキャラクター・同じ服装・同じ世界観</strong>
+      を保ったまま連続生成できます。漫画の見開き、家じゅうの部屋のインテリア案、
+      ソーシャルメディア向け広告のバリエーションなどが、ワンクリックで丸ごと完成するのです。
+    </p>
+
+    <div class="stat-grid" style="margin:18px 0 6px;">
+      <div class="stat">
+        <div class="stat-label">ChatGPT上</div>
+        <div class="stat-value">最大 2K</div>
+        <div class="stat-sub">約 2000px 幅</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">API経由</div>
+        <div class="stat-value">最大 4K</div>
+        <div class="stat-sub">3840px 幅</div>
+      </div>
+      <div class="stat stat-full">
+        <div class="stat-label">対応縦横比</div>
+        <div class="stat-value">3:1 〜 1:3</div>
+        <div class="stat-sub">横長バナーから縦長ポスターまで自由自在</div>
+      </div>
+    </div>
+
+    <div class="def">
+      <b>解像度（かいぞうど）とは？</b>
+      画像のきめ細かさのこと。縦横のピクセル（＝点の数）で表します。
+      2Kなら横2000点前後、4Kなら横3840点。数字が大きいほど細かい部分まで表現できます。
+    </div>
+
+    <h3>多言語描画 — 英語の外側へ</h3>
+    <p>
+      日本語・中国語・韓国語・ヒンディー語・ベンガル語といった、
+      アルファベット以外の文字でも、画像の中にきちんと読める形で文字を書き込める点も、
+      大きな前進として注目されています。
+      これは、<strong>漢字や仮名の画数を正確に描く</strong> という、
+      拡散モデルが最も不得意にしていた領域への突破口です。
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">OpenAI 公式メッセージ</div>
+      今回の発表でOpenAIは、<strong>「これは画像生成の新時代の幕開けである」</strong>
+      と高らかに宣言しました。Image Arena全リーダーボード首位、
+      テキスト→画像カテゴリで史上最大の +242 ELOという数字が、その宣言の裏付けです。
+    </div>
+
+    <h3>ひと目で掴む — GPT Image 2.0の5つの性格</h3>
+    <div class="kh">
+      <div class="kh-item">
+        <div class="kh-icon">🧠</div>
+        <div class="kh-body">
+          <div class="kh-title">考えてから描く</div>
+          <div class="kh-text">Thinkingモードで意図解釈→検索→構図設計→自己チェックを完結。</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🈂</div>
+        <div class="kh-body">
+          <div class="kh-title">多言語を正しく描く</div>
+          <div class="kh-text">日本語・韓国語・中国語・ヒンディー語・ベンガル語で大幅改善。</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🎞</div>
+        <div class="kh-body">
+          <div class="kh-title">8枚で物語を描く</div>
+          <div class="kh-text">同じキャラ・同じ世界観を保ったまま最大8枚を連続で。</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">📐</div>
+        <div class="kh-body">
+          <div class="kh-title">比率と解像度の柔軟性</div>
+          <div class="kh-text">3:1〜1:3、ChatGPT 2K / API 4K。印刷もOK。</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🧩</div>
+        <div class="kh-body">
+          <div class="kh-title">ChatGPT/Codex直結</div>
+          <div class="kh-text">会話の流れで図解・スライド・UI案が生まれる。単体の画像APIではない。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <h3>要約 — この章で押さえる3点</h3>
+    <ol style="list-style:decimal inside; color:var(--fg-muted); font-size:14px; line-height:1.9;">
+      <li><strong>正体：</strong>OpenAIが2026.04.21に予告なく公開した第2世代の画像生成AI。製品名 ChatGPT Images 2.0、API名 gpt-image-2。</li>
+      <li><strong>最大の新機軸：</strong>描く前に自分で考える Thinkingモード。Web検索・構図設計・自己チェックまで内蔵。</li>
+      <li><strong>出力の幅：</strong>ChatGPTで2K、APIで4Kまで。縦横比 3:1〜1:3、最大8枚の一貫連続生成、非ラテン文字描画で大幅改善。</li>
+    </ol>
+
+    <nav class="pager">
+      <a href="index.html" class="prev">
+        <span class="l">← BACK</span>
+        <span class="t">ホームに戻る</span>
+      </a>
+      <a href="spec.html" class="next">
+        <span class="l">NEXT →</span>
+        <span class="t">第2章 スペック</span>
+      </a>
+    </nav>
+  </section>
+
+  <footer class="foot">
+    <strong>GPT IMAGE 2.0 — 2026.04.22 Special Report</strong><br/>
+    Chapter 01 / Overview
+  </footer>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a class="nav-item" data-nav="index.html" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-item" data-nav="overview.html,spec.html,rivals.html,comparison.html,advantage.html,impact.html" href="overview.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+        <span>Report</span>
+      </a>
+      <a class="nav-item" data-nav="sns.html" href="sns.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-7.6-4.7L3 21l1.7-5.4A8.38 8.38 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.38 8.38 0 0 1 20 11.5z"/></svg>
+        <span>SNS</span>
+      </a>
+      <a class="nav-item" data-nav="impressions.html" href="impressions.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z"/></svg>
+        <span>感想</span>
+      </a>
+      <a class="nav-item" data-nav="corrections.html" href="corrections.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span>訂正</span>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

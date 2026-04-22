@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" />
+<meta name="theme-color" content="#07080d" />
+<title>第2章 スペック — 数字と設計で見るGPT Image 2.0 | 2026.4.22</title>
+<meta name="description" content="解像度、速度、価格、安全性。gpt-image-2の中身を数字と設計思想の両面から詳しく。" />
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7b5cff"/><stop offset="50%" stop-color="#3eb0ff"/><stop offset="100%" stop-color="#48e8b0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="appbar">
+    <div class="appbar-inner">
+      <a class="appbar-brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span class="brand-text"><strong>GPT IMAGE 2.0</strong><small>CHAPTER 02 · SPEC</small></span>
+      </a>
+      <div class="appbar-date"><span class="live-dot"></span><span>2026.04.22</span></div>
+    </div>
+  </header>
+
+  <section class="hero pageenter">
+    <span class="hero-code">PART 2 · CHAPTER 02</span>
+    <h1 class="h-display">
+      <span>数字と設計で</span><br/>
+      <span class="grad">見るgpt-image-2。</span>
+    </h1>
+    <p class="lead">
+      解像度、速度、価格、安全性 — GPT Image 2.0の中身を、
+      数字と設計思想の両面から詳しく見ていきます。
+    </p>
+
+    <div class="hero-meta">
+      <span class="chip cyan"><span class="chip-dot"></span>シングルパス設計</span>
+      <span class="chip green"><span class="chip-dot"></span>3〜5倍高速化</span>
+      <span class="chip accent"><span class="chip-dot"></span>C2PA+透かし標準</span>
+    </div>
+  </section>
+
+  <!-- ========= アーキテクチャ（訂正反映） ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.1 · ARCHITECTURE</div>
+      <h2 class="h1">アーキテクチャ — <span class="text-grad">二段階から一段階へ</span></h2>
+    </div>
+
+    <div class="def">
+      <b>アーキテクチャ とは？</b>
+      AIの内部構造のこと。家で言えば間取り図のようなものです。
+      入り口・通路・部屋の配置で、住み心地（＝処理のしやすさ）が変わります。
+    </div>
+
+    <p>
+      前世代の <strong>gpt-image-1.5</strong> は、ChatGPT内部では
+      <strong>会話モデル</strong>（GPT-5 などの対話／推論LLM）が
+      まずプロンプトを整え、その後に画像モデルが描画する
+      <strong>二段構成</strong> として動いていました。
+      対してgpt-image-2は、画像生成専用に独立した
+      <strong>一段階方式（シングルパス）</strong> に切り替わりました。
+    </p>
+
+    <p>
+      前世代では、まず文章を読み解く会話モデルが準備し、そのあとに画像モデルが描くという
+      二度手間だったため、1024×1024 の高品質画像に <strong>12〜20秒</strong> かかっていました。
+      新モデルではこの「会話の準備時間」がまるごと消え、中品質なら
+      <strong>3秒前後</strong> で出力が終わると、第三者テスター達が報告しています。
+      体感で <strong>3〜5倍</strong>速い計算です。
+    </p>
+
+    <div class="corr-note">
+      <b>訂正反映：</b>
+      原稿初稿では「gpt-image-1.5は会話AI『GPT-4o』にくっついて動く二段階方式」と
+      記載していましたが、これは不正確でした。
+      gpt-image-1.5は <strong>2025年12月16日リリースの独立した画像生成モデル</strong> であり、
+      特定の会話モデル（GPT-4o）に構造的にくっついて動く設計ではありません。
+      API上は単独の画像モデルとして公開されています。
+      ChatGPT上の二段構成で「前処理する会話モデル」は、GPT-4oに限定されず
+      <strong>GPT-5やo系推論モデル等</strong>が担っていました。
+      また、2025年3月にChatGPTに登場したネイティブ画像生成
+      （"4o Image Generation" ＝ API名 gpt-image-1）と、
+      今回の前世代である gpt-image-1.5 は<strong>別モデル</strong>です。
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">前世代 (1.5)</div>
+        <div class="stat-value">12–20s</div>
+        <div class="stat-sub">1024×1024 高品質時</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">新世代 (2.0)</div>
+        <div class="stat-value">~3s</div>
+        <div class="stat-sub">中品質相当</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= 解像度 ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.2 · RESOLUTION</div>
+      <h2 class="h1">解像度 — <span class="text-grad">4K時代を実装</span></h2>
+    </div>
+
+    <p>
+      解像度は非常に柔軟で、提携サービス <strong>fa</strong> の公式情報によれば、
+      最小で総ピクセル数 <strong>655,360</strong>（たとえば約800×800ピクセル相当）、
+      最大で <strong>8,294,400</strong>（4K相当）まで対応します。
+    </p>
+
+    <p>
+      縦横それぞれ必ず <strong>16の倍数</strong> にする必要があり、最長辺は
+      <strong>3,840ピクセル</strong>、縦横比は最大<strong>3:1</strong>までという
+      技術的な枠が設けられています。出力形式は <strong>PNG / JPEG / WEBP</strong>
+      の三種類から選べ、どれもウェブ制作や印刷で広く使われているものです。
+    </p>
+
+    <div class="kv" style="border-top:none; padding-top:0;">
+      <dt>最小ピクセル数</dt><dd>655,360 (≈ 800×800)</dd>
+    </div>
+    <div class="kv"><dt>最大ピクセル数</dt><dd>8,294,400 (≈ 4K)</dd></div>
+    <div class="kv"><dt>最長辺</dt><dd>3,840 px</dd></div>
+    <div class="kv"><dt>縦横比</dt><dd>3:1 〜 1:3</dd></div>
+    <div class="kv"><dt>整数倍の制約</dt><dd>16の倍数</dd></div>
+    <div class="kv"><dt>ファイル形式</dt><dd>PNG / JPEG / WEBP</dd></div>
+  </section>
+
+  <!-- ========= 価格 ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.3 · PRICING</div>
+      <h2 class="h1">料金 — <span class="text-grad">前世代から微減</span></h2>
+    </div>
+
+    <div class="def">
+      <b>トークン とは？</b>
+      AIが文字や画像を数える最小の塊のこと。英語なら単語1個が1〜2トークン、
+      画像は小さなパッチに分けて1枚あたり数千〜数万トークンになります。
+    </div>
+
+    <div class="kh">
+      <div class="kh-item">
+        <div class="kh-icon">📝</div>
+        <div class="kh-body">
+          <div class="kh-title">テキスト入力</div>
+          <div class="kh-text">100万トークンあたり <strong>$5</strong></div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🖼</div>
+        <div class="kh-body">
+          <div class="kh-title">画像入力</div>
+          <div class="kh-text">100万トークンあたり <strong>$8</strong></div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">🎨</div>
+        <div class="kh-body">
+          <div class="kh-title">画像出力</div>
+          <div class="kh-text">100万トークンあたり <strong>$30</strong>（前世代 $32 → 微減）</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">♻️</div>
+        <div class="kh-body">
+          <div class="kh-title">キャッシュ再利用</div>
+          <div class="kh-text">入力料金が <strong>1/4以下</strong> に低下</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>fa（提携サービス）の枚単価</h3>
+    <div class="kv" style="border-top:none; padding-top:0;">
+      <dt>低品質 1024×768</dt><dd>約 $0.01 / 枚 (≈ 1.5円)</dd>
+    </div>
+    <div class="kv"><dt>4K相当 3840×2160（高品質）</dt><dd>約 $0.41 / 枚 (≈ 60円)</dd></div>
+
+    <div class="callout">
+      <div class="callout-title">HACKER NEWS コスト解析</div>
+      3840×2160の画像を生成すると <strong>13,342トークン消費、1枚$0.4相当</strong>。
+      前世代より2倍以上高価 — とHacker Newsユーザーは指摘しています。
+      高解像度で数を回す運用には、明確なコスト意識が必要です。
+    </div>
+  </section>
+
+  <!-- ========= Thinkingモード ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.4 · THINKING MODE</div>
+      <h2 class="h1">推論モード — <span class="text-grad">有料プラン向け</span></h2>
+    </div>
+
+    <p>
+      <strong>推論モード（Thinkingモード）</strong>は、
+      ChatGPT Plus / Pro / Business / Enterprise といった有料プランの契約者向けに用意され、
+      これを選ぶとAIがインターネットを検索し、ユーザーが添付した書類を解析し、
+      構図を事前に設計し、自己チェックまで行ってくれます。
+    </p>
+
+    <p>
+      無料ユーザーでも <strong>通常モード</strong> は使え、
+      ChatGPTとCodex（OpenAIのプログラミング支援サービス）の全ユーザーが、
+      4月21日から <strong>地球全体</strong> で使えるようになりました。
+    </p>
+
+    <div class="kh">
+      <div class="kh-item">
+        <div class="kh-icon">🆓</div>
+        <div class="kh-body">
+          <div class="kh-title">Free / 無料</div>
+          <div class="kh-text">通常モード。ChatGPT と Codex の全無料ユーザーが利用可能。</div>
+        </div>
+      </div>
+      <div class="kh-item">
+        <div class="kh-icon">💎</div>
+        <div class="kh-body">
+          <div class="kh-title">Plus / Pro / Business / Enterprise</div>
+          <div class="kh-text">Thinkingモード＋8枚同時生成が解禁。仕事での本格運用はここから。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= 安全性 ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.5 · SAFETY</div>
+      <h2 class="h1">安全性 — <span class="text-grad">入口と出口の二重防壁</span></h2>
+    </div>
+
+    <p>
+      入力のプロンプトはまず<strong>文章専用の安全分類器</strong>がふるい分け、
+      次に画像生成器の入口と出口それぞれに、もう一段の<strong>「安全推論モデル」</strong>が立って、
+      有害な絵を入り口で止め、もしすり抜けても出口で止めます。
+    </p>
+
+    <div class="def">
+      <b>C2PA とは？</b>
+      Content Provenance and Authenticity の頭文字で、
+      画像に「これはAI製です」「作成元はOpenAIのgpt-image-2です」という
+      <b>出自情報（出生証明書のようなもの）</b>を埋め込む国際規格です。
+      画像ファイルのメタデータに付与されます。
+    </div>
+
+    <p>
+      加えて、生成された画像には <strong>C2PAメタデータ</strong>
+      が付き、見た目には分からない透かし（<strong>ウォーターマーク</strong>。
+      紙幣の透かしに近い仕組み）も埋め込まれます。
+      <strong>生物兵器の設計図</strong>になり得るような画像、
+      <strong>未成年の性的な画像</strong>、<strong>選挙を妨害するような偽情報画像</strong>は、
+      設計段階から厳しく遮断されるようになっています。
+    </p>
+
+    <div class="callout warn">
+      <div class="callout-title">限界 — 透かしは万能ではない</div>
+      スクリーンショット経由の再配布や画像再圧縮、意図的な改変で、
+      透かしやC2PAメタデータは<strong>失われうる</strong>ものです。
+      「出自を確認するのが当たり前」という社会側のリテラシーが、
+      技術と同時に育たないと、完全には効きません。
+    </div>
+  </section>
+
+  <!-- ========= 知識カットオフ ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.6 · KNOWLEDGE CUTOFF</div>
+      <h2 class="h1">知識カットオフ</h2>
+    </div>
+    <p>
+      GPT Image 2.0の知識が止まっている時点は <strong>2025年12月</strong> です。
+      最新ニュースを画像化するときには、Thinkingモードのウェブ検索を併用するか、
+      参照資料を添付する運用が推奨されます。
+    </p>
+
+    <div class="ribbon">
+      <span class="ribbon-num">2025.12</span>
+      <span class="ribbon-suf">Knowledge Cutoff</span>
+    </div>
+  </section>
+
+  <!-- ========= ひと目まとめ ========= -->
+  <section class="section article-body reveal">
+    <div class="section-head">
+      <div class="section-num">2.7 · AT A GLANCE</div>
+      <h2 class="h1">スペック早見表</h2>
+    </div>
+
+    <div class="card">
+      <div class="kv" style="border-top:none; padding-top:0;"><dt>アーキテクチャ</dt><dd>シングルパス</dd></div>
+      <div class="kv"><dt>速度 (中品質)</dt><dd>約 3秒</dd></div>
+      <div class="kv"><dt>最大解像度（ChatGPT）</dt><dd>2K</dd></div>
+      <div class="kv"><dt>最大解像度（API）</dt><dd>4K (3840×2160)</dd></div>
+      <div class="kv"><dt>縦横比</dt><dd>3:1 〜 1:3</dd></div>
+      <div class="kv"><dt>1注文の枚数</dt><dd>最大 8 枚（一貫保持）</dd></div>
+      <div class="kv"><dt>多言語</dt><dd>日/韓/中/ヒ/ベンガル 等で大幅改善</dd></div>
+      <div class="kv"><dt>画像出力単価 (API)</dt><dd>$30 / 1M tokens（前世代 $32 → 微減）</dd></div>
+      <div class="kv"><dt>Thinkingモード</dt><dd>Plus / Pro / Business / Enterprise</dd></div>
+      <div class="kv"><dt>無料ユーザー</dt><dd>通常モードで即日利用可</dd></div>
+      <div class="kv"><dt>安全</dt><dd>入口／出口の二重推論モデル＋C2PA＋透かし</dd></div>
+      <div class="kv"><dt>知識カットオフ</dt><dd>2025年12月</dd></div>
+    </div>
+
+    <nav class="pager">
+      <a href="overview.html" class="prev">
+        <span class="l">← PREV</span>
+        <span class="t">第1章 概要</span>
+      </a>
+      <a href="rivals.html" class="next">
+        <span class="l">NEXT →</span>
+        <span class="t">第3章 他社AI</span>
+      </a>
+    </nav>
+  </section>
+
+  <footer class="foot">
+    <strong>GPT IMAGE 2.0 — 2026.04.22</strong><br/>
+    Chapter 02 / Specifications
+  </footer>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a class="nav-item" data-nav="index.html" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></a>
+      <a class="nav-item" data-nav="overview.html,spec.html,rivals.html,comparison.html,advantage.html,impact.html" href="overview.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Report</span></a>
+      <a class="nav-item" data-nav="sns.html" href="sns.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-7.6-4.7L3 21l1.7-5.4A8.38 8.38 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.38 8.38 0 0 1 20 11.5z"/></svg><span>SNS</span></a>
+      <a class="nav-item" data-nav="impressions.html" href="impressions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.65-7 10-7 10z"/></svg><span>感想</span></a>
+      <a class="nav-item" data-nav="corrections.html" href="corrections.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>訂正</span></a>
+    </div>
+  </nav>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
